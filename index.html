@@ -82,8 +82,10 @@
     .perks-list { font-size: 0.78rem; color: #4a5568; background: #f0fff4; border: 1px solid #9ae6b4; border-radius: 6px; padding: 10px 12px; margin-bottom: 14px; }
     .perks-list ul { margin-left: 16px; margin-top: 3px; }
     .perks-list li { margin-bottom: 2px; }
+    .perks-list a { color: var(--accent); font-weight: 600; text-decoration: underline; }
 
     .dso-list { background: #fff5f5; border: 1px solid #feb2b2; color: #742a2a; }
+    .rebate-info-box { background: #ebf8ff; border: 1px solid #90cdf4; color: #2a4365; }
   
     .btn-group { display: flex; gap: 10px; }
     .btn { flex: 1; padding: 11px; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; text-align: center; font-size: 0.88rem; transition: background 0.2s; }
@@ -271,11 +273,29 @@
       </div>
     </div>
   
+    <!-- Standard Q4 Rebate Details Box -->
+    <div id="stdRebateDetails" style="display:none;" class="perks-list rebate-info-box">
+      <strong style="color:var(--dealer-blue);">Q4 Mail-In Rebate Instructions & Requirements:</strong>
+      <ul>
+        <li><strong>Submit Rebate Form:</strong> End-user must submit all required information within 30 calendar days of customer invoice at <a href="https://l.3shape.com/26Q4" target="_blank">https://l.3shape.com/26Q4</a>.</li>
+        <li><strong>Qualification:</strong> Sale to end-user must be within 5% of the promotional MSRP. 3Shape will validate the claim and issue the rebate check directly to the end-user with proof of purchase.</li>
+      </ul>
+    </div>
+
+    <!-- Trade-In / Trade-Up Details Box -->
+    <div id="tradeDetails" style="display:none;" class="perks-list rebate-info-box">
+      <strong style="color:var(--dealer-blue);">Trade-In / Trade-Up Program Instructions:</strong>
+      <ul>
+        <li><strong>Pre-Approval Required:</strong> End-user must complete the trade pre-approval process prior to purchase at <a href="https://www.3shape.com/en-us/redeem" target="_blank">3shape.com/redeem</a>.</li>
+        <li><strong>Rebate Fulfillment:</strong> Follow the instructions in the 3Shape pre-approval confirmation to return the trade-in scanner. Rebate check is issued directly to the end-user upon receipt of the trade scanner and proof of purchase.</li>
+      </ul>
+    </div>
+
     <!-- Black Friday Details Box -->
     <div id="bfDetails" style="display:none;" class="perks-list">
       <strong style="color:var(--primary);">Black Friday Promotion Notes:</strong>
       <ul>
-        <li id="bfT6Rebate"><strong>End-User Rebate:</strong> Must submit rebate form within 30 days of purchase via <a href="https://pages.3shape.com/NA-BLack-Friday-2026.html" target="_blank">Black Friday 2026 Portal</a>.</li>
+        <li id="bfT6Rebate"><strong>End-User Rebate:</strong> Must submit rebate form within 30 days of purchase via <a href="https://pages.3shape.com/NA-BLack-Friday-2026.html" target="_blank">https://pages.3shape.com/NA-BLack-Friday-2026.html</a>.</li>
         <li id="bfT6Rule"><strong>Requirements:</strong> Scanner must be sold within 5% of the promotional MSRP to qualify for the rebate.</li>
         <li id="bfT3Rule"><strong>Included Hardware:</strong> HP ZBook is included at no additional cost.</li>
       </ul>
@@ -308,7 +328,7 @@
       <strong>Included with this configuration:</strong>
       <ul>
         <li><strong>FREE 2-Hour TRIOS Masterclass:</strong> Personalized 1-on-1 virtual training ($500 value, Code: <code>TRIOSQ4FREE</code>).</li>
-        <li><strong>$1,000 3Shape Lab Credit:</strong> Applied directly to preferred lab account via <code>3shape.com/labcredit</code>.</li>
+        <li><strong>$1,000 3Shape Lab Credit:</strong> Applied directly to preferred lab account via <a href="https://3shape.com/labcredit" target="_blank">3shape.com/labcredit</a>.</li>
         <li id="triosCarePerk"><strong>1st Year TRIOS Care Included:</strong> Comprehensive warranty & support with option to switch to free TRIOS Only plan after Year 1.</li>
       </ul>
     </div>
@@ -685,9 +705,17 @@
     document.getElementById('outUpfrontSavings').textContent = `-${formatMoney(upfrontSavings)}`;
     document.getElementById('outInvoiceTotal').textContent = formatMoney(invoiceTotal);
   
+    const isBF = (currentTab === 'STANDARD' && promoKey === 'BLACK_FRIDAY');
+    const isTrade = (currentTab === 'STANDARD' && (bundleKey === 'TRADE' || bundleKey === 'DSO_TRADE'));
+    const isStdRebate = (currentTab === 'STANDARD' && !isBF && !isTrade && rebateAmount > 0);
+    const isDSO = (currentTab === 'STANDARD' && promoKey === 'DSO');
+    const isChairside = (currentTab === 'STANDARD' && promoData.name.includes('Chairside'));
+    const isDenturist = (currentTab === 'STANDARD' && promoData.name.includes('Denturist'));
+
     const rebateRow = document.getElementById('rebateRow');
     if (rebateAmount > 0) {
       rebateRow.style.display = 'flex';
+      document.getElementById('rebateLabel').textContent = isTrade ? '3Shape Trade-In Rebate Check:' : '3Shape Mail-in Rebate Check:';
       document.getElementById('outRebate').textContent = `-${formatMoney(rebateAmount)}`;
     } else {
       rebateRow.style.display = 'none';
@@ -695,10 +723,9 @@
   
     document.getElementById('outNetPrice').textContent = formatMoney(netInvestment);
 
-    const isBF = (currentTab === 'STANDARD' && promoKey === 'BLACK_FRIDAY');
-    const isDSO = (currentTab === 'STANDARD' && promoKey === 'DSO');
-    const isChairside = (currentTab === 'STANDARD' && promoData.name.includes('Chairside'));
-    const isDenturist = (currentTab === 'STANDARD' && promoData.name.includes('Denturist'));
+    // Manage rebate & trade-in links/notes
+    document.getElementById('stdRebateDetails').style.display = isStdRebate ? 'block' : 'none';
+    document.getElementById('tradeDetails').style.display = isTrade ? 'block' : 'none';
     
     // Manage dynamic Black Friday details display
     document.getElementById('bfDetails').style.display = isBF ? 'block' : 'none';
@@ -757,26 +784,29 @@
       promoData = { 
         name: `TRIOS ${scannerKey.replace('T','')} Government / CHC`, 
         code: `GOV-${scannerKey}`,
+        baseRebate: 0,
         software: scanner.gov.software
       };
     } else if (currentTab === 'EDU') {
       promoData = { 
         name: `TRIOS ${scannerKey.replace('T','')} EDU`, 
         code: `EDU-${scannerKey}`,
+        baseRebate: 0,
         software: scanner.edu.software
       };
     }
     
     const finalCode = promoData.code;
+    const rebateNum = bundleData.rebateOverride ? bundleData.rebateOverride[scannerKey] : (promoData.baseRebate || 0);
     const isBF = (currentTab === 'STANDARD' && promoKey === 'BLACK_FRIDAY');
+    const isTrade = (currentTab === 'STANDARD' && (bundleKey === 'TRADE' || bundleKey === 'DSO_TRADE'));
+    const isStdRebate = (currentTab === 'STANDARD' && !isBF && !isTrade && rebateNum > 0);
     const isDSO = (currentTab === 'STANDARD' && promoKey === 'DSO');
     const isChairside = (currentTab === 'STANDARD' && promoData.name.includes('Chairside'));
     const isDenturist = (currentTab === 'STANDARD' && promoData.name.includes('Denturist'));
 
     const invoice = document.getElementById('outInvoiceTotal').textContent;
-    const rebate = (bundleData.rebateOverride ? bundleData.rebateOverride[scannerKey] : promoData.baseRebate) > 0 
-      ? formatMoney(bundleData.rebateOverride ? bundleData.rebateOverride[scannerKey] : promoData.baseRebate) 
-      : null;
+    const rebate = rebateNum > 0 ? formatMoney(rebateNum) : null;
     const net = document.getElementById('outNetPrice').textContent;
     const showDealer = document.getElementById('showDealerMargins').checked;
   
@@ -786,7 +816,7 @@
     
     if (currentTab === 'STANDARD') {
         text += `• Offer / Promo: ${promoData.name} [PO Code: ${finalCode}]\n`;
-        if (bundleKey === 'TRADE' || bundleKey === 'DSO_TRADE') text += `• Bundle Included: Trade In/Up Program\n`;
+        if (isTrade) text += `• Bundle Included: Trade In/Up Program\n`;
     } else {
         text += `• Account Type: ${promoData.name}\n`;
     }
@@ -801,13 +831,25 @@
     if (promoData.kitName) text += `• Kit: ${promoData.kitName} (${formatMoney(promoData.kitPrice)})\n`;
     text += `• PC/Hardware: ${document.getElementById('pcSelect').selectedOptions[0].text}\n`;
     text += `• Invoice Total: ${invoice}\n`;
-    if (rebate) text += `• Mail-In Rebate: ${rebate}\n`;
+    if (rebate) text += `• ${isTrade ? 'Trade-In Rebate' : 'Mail-In Rebate'}: ${rebate}\n`;
     text += `• Net Doctor Price: ${net}\n`;
   
     if (showDealer) {
       text += `\n[INTERNAL DEALER DETAILS]\n`;
       text += `• Reseller PO Cost: ${document.getElementById('outResellerCost').textContent}\n`;
       text += `• Dealer Gross Profit: ${document.getElementById('outGrossProfit').textContent}\n`;
+    }
+
+    if (isStdRebate) {
+      text += `\n[Q4 MAIL-IN REBATE INSTRUCTIONS]\n`;
+      text += `* Submit rebate form within 30 calendar days of invoice: https://l.3shape.com/26Q4\n`;
+      text += `* Requirement: Sale to end-user must be within 5% of promotional MSRP to qualify.\n`;
+    }
+
+    if (isTrade) {
+      text += `\n[TRADE-IN / TRADE-UP INSTRUCTIONS]\n`;
+      text += `* Pre-Approval Required Prior to Purchase: https://www.3shape.com/en-us/redeem (3shape.com/redeem)\n`;
+      text += `* Follow the 3Shape pre-approval confirmation to return the trade-in scanner. Rebate check is issued directly to end-user upon receipt of trade scanner and proof of purchase.\n`;
     }
 
     if (isBF) {
@@ -829,7 +871,7 @@
       text += `+ Denturist Bundle: $300 in Design Credits included\n`;
     }
     text += `+ Free 2-Hour TRIOS Masterclass Onboarding ($500 Value, Code: TRIOSQ4FREE)\n`;
-    text += `+ $1,000 3Shape Lab Credit voucher\n`;
+    text += `+ $1,000 3Shape Lab Credit voucher (https://3shape.com/labcredit)\n`;
     
     if (!isDSO) {
       if (currentTab === 'GOV') {
