@@ -297,7 +297,7 @@
       <ul>
         <li id="bfT6Rebate"><strong>End-User Rebate:</strong> Must submit rebate form within 30 days of purchase via <a href="https://pages.3shape.com/NA-BLack-Friday-2026.html" target="_blank">https://pages.3shape.com/NA-BLack-Friday-2026.html</a>.</li>
         <li id="bfT6Rule"><strong>Requirements:</strong> Scanner must be sold within 5% of the promotional MSRP to qualify for the rebate.</li>
-        <li id="bfT3Rule"><strong>Included Hardware:</strong> HP ZBook is included at no additional cost.</li>
+        <li id="bfT3Rule"><strong>Included Hardware:</strong> HP ZBook X G1i w/ 3-Yr Support is included at no additional cost.</li>
       </ul>
     </div>
 
@@ -368,8 +368,8 @@
   const pcOptions = [
     { value: 'DELL_PRO', label: 'Dell Pro Max Plus w/ 3-Yr Support (MSRP: $4,850 | Cost: $4,500)' },
     { value: 'DESKTOP_ULTRA', label: 'Desktop Ultra PC - ThinkStation P360 (MSRP: $3,190 | Cost: $2,670)' },
-    { value: 'HP_ZBOOK', label: 'HP ZBook G11 w/ 3-Yr Warranty (MSRP: $1,850 | Cost: $1,700)', onlyFor: ['T3'] },
-    { value: 'MOVE_PLUS', label: 'TRIOS MOVE+ Standalone Cart (MSRP: $7,200 | Cost: $6,100)' },
+    { value: 'HP_ZBOOK', label: 'HP ZBook X G1i w/ 3-Yr Support (MSRP: $2,750 | Cost: $2,520)', onlyFor: ['T3'] },
+    { value: 'MOVE_PLUS', label: 'TRIOS MOVE+ Standalone Cart (MSRP: $7,200 | Cost: $6,100)', onlyFor: ['T5', 'T3'] },
     { value: 'MOVE_PRO', label: 'TRIOS MOVE Pro Standalone Cart (MSRP: $8,000 | Cost: $6,800)' },
     { value: 'NONE', label: 'No PC / Existing Approved Hardware ($0)' }
   ];
@@ -425,8 +425,8 @@
         standardCost: 12600,
         promos: {
           VALUE_PROMO: { name: "TRIOS 3 Refresh ($10,550)", code: "40120", promoMSRP: 10550, cost: 6400, baseRebate: 0, allowedCombos: ["NONE"] },
-          BLACK_FRIDAY: { name: "Black Friday Promo (Free ZBook)", code: "40164", promoMSRP: 10550, cost: 6400, baseRebate: 0, allowedCombos: ["NONE"], software: [
-            { name: "HP ZBook G11 Laptop", item: "20000250", msrp: 1850, promoMSRP: 0, cost: 0, desc: "Included at NO COST under promo 40164" }
+          BLACK_FRIDAY: { name: "Black Friday Promo (Free ZBook X G1i)", code: "40164", promoMSRP: 10550, cost: 6400, baseRebate: 0, allowedCombos: ["NONE"], software: [
+            { name: "HP ZBook X G1i w/ 3-Yr Support", item: "20000256", msrp: 2750, promoMSRP: 0, cost: 0, desc: "Included at NO COST under promo 40164" }
           ]}
         },
         gov: { promoMSRP: 10550, cost: 6400, software: govSoftware },
@@ -436,7 +436,7 @@
     pc: {
       DELL_PRO: { name: 'Dell Pro Max Plus (3-Yr Support)', item: '20000255', msrp: 4850, cost: 4500 },
       DESKTOP_ULTRA: { name: 'Desktop Ultra PC (Lenovo ThinkStation P360)', item: '20000128', msrp: 3190, cost: 2670 },
-      HP_ZBOOK: { name: 'HP ZBook G11 Laptop (3-Yr Warranty)', item: '20000250', msrp: 1850, cost: 1700 },
+      HP_ZBOOK: { name: 'HP ZBook X G1i w/ 3-Yr Support', item: '20000256', msrp: 2750, cost: 2520 },
       MOVE_PLUS: { name: 'TRIOS MOVE+ Standalone Cart', item: '22002375', msrp: 7200, cost: 6100 },
       MOVE_PRO: { name: 'TRIOS MOVE Pro Standalone Cart', item: '22003210', msrp: 8000, cost: 6800 },
       NONE: { name: 'No PC / Client Existing Hardware', item: '-', msrp: 0, cost: 0 }
@@ -476,7 +476,7 @@
     const scannerKey = document.getElementById('scannerSelect').value;
     const pcSelect = document.getElementById('pcSelect');
     
-    // Rebuild PC dropdown so HP ZBook is excluded for TRIOS 6 and TRIOS 5
+    // Rebuild PC dropdown based on scanner compatibility (e.g., no ZBook for T5/T6, no MOVE+ for T6)
     pcSelect.innerHTML = '';
     pcOptions.forEach(optData => {
       if (!optData.onlyFor || optData.onlyFor.includes(scannerKey)) {
@@ -859,7 +859,7 @@
           text += `* Rebate Link: https://pages.3shape.com/NA-BLack-Friday-2026.html\n`;
           text += `* Requirement: Scanner must be sold within 5% of the promotional MSRP to qualify for rebate.\n`;
       } else if (scannerKey === 'T3') {
-          text += `* Included Hardware: HP ZBook is included at no additional cost.\n`;
+          text += `* Included Hardware: HP ZBook X G1i w/ 3-Yr Support is included at no additional cost.\n`;
       }
     }
   
